@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Interview English | Noticing Lab</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--pale:#eff6ff;--ink:#172033;--muted:#64748b;--line:#dbe3ef;--green:#15803d;--red:#b91c1c}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;padding:30px 20px}
+.wrap{max-width:900px;margin:auto;padding:0 18px}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:0 0 8px}header p{margin:0;color:#dbeafe}
+main{padding:24px 0 50px}.progress{height:8px;background:#dbeafe;border-radius:20px;overflow:hidden;margin:14px 0 22px}.bar{height:100%;width:0;background:#22c55e;transition:.25s}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 5px 20px #0f172a0a}
+h2{margin:0 0 8px;font-size:1.35rem;color:var(--navy)}h3{margin:18px 0 8px;font-size:1.05rem}
+.small{color:var(--muted);font-size:.92rem}.tag{display:inline-block;background:var(--pale);color:#1d4ed8;border-radius:99px;padding:3px 10px;font-size:.82rem;font-weight:700}
+button,.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--blue);color:white;font-weight:700;cursor:pointer;font-size:.95rem}
+button.secondary{background:#e2e8f0;color:#1e293b}button:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.textbox{background:#f8fafc;border:1px solid var(--line);padding:17px;border-radius:12px}
+.phrase{background:transparent;border:1px solid transparent;border-radius:4px;padding:0 1px;cursor:pointer;color:inherit;font-weight:inherit}
+.phrase:hover{ text-decoration:underline; text-decoration-style:dotted }
+.phrase.found{background:#bbf7d0;border-color:#4ade80;color:#14532d;font-weight:700}
+.notice{padding:12px 14px;border-radius:10px;background:#fffbeb;border:1px solid #fde68a;margin:12px 0}
+.feedback{margin-top:12px;font-weight:650}.good{color:var(--green)}.bad{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-weight:650;margin:9px 0 5px}input[type=text],textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;background:white}
+textarea{min-height:75px}.option{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:9px;margin:8px 0;cursor:pointer;font-weight:500}.option input{margin-right:8px}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy)}
+details{margin:12px 0}summary{cursor:pointer;font-weight:700;color:var(--navy)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:17px}header{padding:25px 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<span class="tag">NOTICING · INTERMEDIATE LOW</span>
+<h1>Job Interview English</h1>
+<p>Notice how useful English expressions are built and what they mean.</p>
+</div></header>
+<main class="wrap">
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p class="small" id="progressText">Activity 1 of 4 · Find the expressions</p>
+
+<section class="card" id="step1">
+<h2>1. Find the expressions</h2>
+<p>Read the text. Click each of the <b>8 target expressions</b> when you find it. Use the context to decide what belongs together.</p>
+<div class="textbox" id="reading">
+A successful job interview is not only about having the right qualifications. Employers also look for people who can <span>work as a team</span>, <span>solve a problem</span>, and <span>handle pressure</span> in difficult situations. Good communication skills help candidates <span>make a good impression</span> and explain their strengths clearly. During an interview, it is important to show that you can <span>take responsibility</span> and <span>meet a deadline</span>. Even if you do not have much professional experience, you can demonstrate your willingness to learn and <span>develop skills</span>. Every interview is also an opportunity to <span>gain experience</span> and become more confident. Preparing answers in advance and speaking clearly can help candidates perform better and feel more comfortable during the interview.
+</div>
+<p class="small">Expressions found: <b id="foundCount">0</b>/8</p>
+<div class="feedback" id="findFeedback" aria-live="polite"></div>
+<div class="actions"><button onclick="checkFound()">Check my progress</button><button class="secondary" onclick="resetFound()">Reset</button></div>
+</section>
+
+<section class="card" id="step2">
+<h2>2. Notice the word patterns</h2>
+<p>Look at the expressions you found. Sort the verb and noun parts, then answer the guiding questions.</p>
+<div class="grid">
+<div><h3>Verb</h3><div id="verbs" class="textbox">gain · develop · work · meet · solve · make · take · handle</div></div>
+<div><h3>Noun / noun phrase</h3><div id="nouns" class="textbox">experience · skills · a team · a deadline · a problem · a good impression · responsibility · pressure</div></div>
+</div>
+<div class="notice">Think about the patterns, not only the translations. Some nouns contain more than one word.</div>
+<div id="patternQuestions">
+<p><b>1. Are all the verbs one word?</b></p>
+<label class="option"><input type="radio" name="q1" value="yes"> Yes</label><label class="option"><input type="radio" name="q1" value="no"> No</label>
+<p><b>2. Are all the nouns one word?</b></p>
+<label class="option"><input type="radio" name="q2" value="yes"> Yes</label><label class="option"><input type="radio" name="q2" value="no"> No</label>
+<p><b>3. Do the verbs form specific combinations with nouns?</b></p>
+<label class="option"><input type="radio" name="q3" value="specific"> Yes, for example “gain experience”</label><label class="option"><input type="radio" name="q3" value="any"> No, any verb can go with any noun</label>
+<p><b>4. Which expression contains a noun phrase with three words?</b></p>
+<select id="q4"><option value="">Choose an answer</option><option>gain experience</option><option>make a good impression</option><option>handle pressure</option></select>
+</div>
+<div class="actions"><button onclick="checkPatterns()">Check answers</button></div><div id="patternFeedback" class="feedback" aria-live="polite"></div>
+</section>
+
+<section class="card" id="step3">
+<h2>3. Match meaning with context</h2>
+<p>Choose the meaning that best matches each expression. Then reveal the context clue from the reading.</p>
+<div id="matching"></div>
+<div class="actions"><button onclick="checkMatches()">Check answers</button><button class="secondary" onclick="showClues()">Show text clues</button></div>
+<div id="matchFeedback" class="feedback" aria-live="polite"></div>
+<div id="clues" class="notice" hidden></div>
+</section>
+
+<section class="card" id="step4">
+<h2>4. Make it personal</h2>
+<p>Write <b>one short, connected paragraph (80–100 words)</b> about your experience as a student, working with others, or a future job. Use at least <b>three</b> of the eight expressions naturally. Do not write three separate sentences; make your ideas flow together. Finally, write down <b>one pattern you noticed</b> about the expressions.</p>
+<div class="notice"><b>Think about:</b> a group project, a challenge you faced, a deadline, skills you want to improve, or the impression you want to make in a future job.</div>
+<label for="personalParagraph">My paragraph (80–100 words)</label>
+<textarea id="personalParagraph" style="min-height:190px" placeholder="As a student, I have learned how important it is to work as a team..." oninput="updateWordCount()"></textarea>
+<p class="small">Paragraph word count: <b id="wordCount">0</b> · Expressions used: <b id="expressionCount">0</b>/3 minimum</p>
+<label for="noticedPattern">One pattern I noticed</label>
+<textarea id="noticedPattern" placeholder="One pattern I noticed is that..." style="min-height:75px"></textarea>
+<div class="actions"><button onclick="checkPersonal()">Check my answers</button></div>
+<div id="personalFeedback" class="feedback" aria-live="polite"></div>
+</section>
+
+<section class="card">
+<h2>Finish and review</h2>
+<p>Before you finish, make sure you can:</p>
+<ul><li>Find all eight expressions in a text.</li><li>Identify the verb and noun parts.</li><li>Explain the meaning using context clues.</li><li>Use at least three expressions in one connected paragraph.</li><li>Describe one pattern you noticed.</li></ul>
+
+<p class="small">This activity is designed for individual or pair work. No account or login is needed.</p>
+</section>
+</main>
+<footer>Job Interview English · Noticing activity</footer>
+<script>
+const targets=["gain experience","develop skills","work as a team","meet a deadline","solve a problem","make a good impression","take responsibility","handle pressure"];
+let found=new Set();
+const reading=document.getElementById('reading');
+let raw=reading.innerHTML;
+targets.forEach((t,i)=>{const re=new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');raw=raw.replace(re,`<span class="phrase" data-target="${t}">${t}</span>`);});
+reading.innerHTML=raw;
+reading.querySelectorAll('.phrase').forEach(el=>el.addEventListener('click',()=>{const t=el.dataset.target;if(found.has(t)){found.delete(t);el.classList.remove('found')}else{found.add(t);el.classList.add('found')}document.getElementById('foundCount').textContent=found.size;}));
+function checkFound(){let ok=found.size===8;document.getElementById('findFeedback').innerHTML=ok?'<span class="good">Great! You found all eight expressions.</span>':'<span class="bad">You found '+found.size+' of 8. Read the text again and look for verb + noun combinations.</span>';}
+function resetFound(){found.clear();reading.querySelectorAll('.phrase').forEach(e=>e.classList.remove('found'));document.getElementById('foundCount').textContent='0';document.getElementById('findFeedback').textContent='';}
+function checkPatterns(){let score=0;[['q1','yes'],['q2','no'],['q3','specific'],['q4','make a good impression']].forEach(([n,v])=>{let el=document.querySelector(`[name="${n}"]:checked`)||document.getElementById(n);if(el&&el.value===v)score++;});document.getElementById('patternFeedback').innerHTML=score===4?'<span class="good">4/4 correct! You noticed the patterns.</span>':`<span class="bad">${score}/4 correct. Try again. Remember: the noun part can contain several words.</span>`;}
+const items=[
+["gain experience","learn by doing something and getting knowledge from it","Every interview is also an opportunity to gain experience."],
+["develop skills","improve your abilities","You can demonstrate your willingness to learn and develop skills."],
+["work as a team","cooperate with other people","Employers look for people who can work as a team."],
+["meet a deadline","finish something by the required time","It is important to show that you can meet a deadline."],
+["solve a problem","find an answer to a difficult situation","Employers look for people who can solve a problem."],
+["make a good impression","make someone think positively about you","Good communication skills help candidates make a good impression."],
+["take responsibility","accept that something is your duty","Show that you can take responsibility."],
+["handle pressure","manage stress or a difficult situation","People should handle pressure in difficult situations."]
+];
+const meanings=["learn by doing something and getting knowledge from it","improve your abilities","cooperate with other people","finish something by the required time","find an answer to a difficult situation","make someone think positively about you","accept that something is your duty","manage stress or a difficult situation"];
+document.getElementById('matching').innerHTML=items.map((it,i)=>`<div class="grid" style="align-items:center"><div><b>${it[0]}</b></div><div><select id="m${i}"><option value="">Choose meaning</option>${meanings.map((m,j)=>`<option value="${j}">${m}</option>`).join('')}</select></div></div>`).join('');
+function checkMatches(){let score=0;items.forEach((it,i)=>{if(document.getElementById('m'+i).value==i)score++;});document.getElementById('matchFeedback').innerHTML=score===8?'<span class="good">8/8 correct. Excellent use of context!</span>':`<span class="bad">${score}/8 correct. Reread the sentences and use the surrounding words as clues.</span>`;}
+function showClues(){let c=document.getElementById('clues');c.hidden=false;c.innerHTML='<b>Context clues from the exposure text:</b><ul>'+items.map(x=>`<li><i>${x[0]}</i> — “${x[2]}”</li>`).join('')+'</ul>';}
+function updateWordCount(){const value=document.getElementById('personalParagraph').value.trim();const words=value?value.split(/\s+/).length:0;const lower=value.toLowerCase();const used=targets.filter(t=>lower.includes(t)).length;document.getElementById('wordCount').textContent=words;document.getElementById('expressionCount').textContent=used;}
+function checkPersonal(){const value=document.getElementById('personalParagraph').value.trim();const words=value?value.split(/\s+/).length:0;const lower=value.toLowerCase();const used=targets.filter(t=>lower.includes(t));const pattern=document.getElementById('noticedPattern').value.trim();const feedback=document.getElementById('personalFeedback');if(words>=80&&words<=100&&used.length>=3&&pattern.length>0){feedback.innerHTML='<span class="good">Great! Your paragraph has '+words+' words, uses '+used.length+' target expressions, and you have described a pattern you noticed.</span>';}else{let issues=[];if(words<80||words>100)issues.push('aim for 80–100 words in your paragraph');if(used.length<3)issues.push('use at least three different expressions');if(!pattern)issues.push('write down one pattern you noticed');feedback.innerHTML='<span class="bad">Please check your work: '+issues.join('; ')+'.</span>';}}
+function updateProgress(){let n=0;if(found.size===8)n++;if(document.getElementById('patternFeedback').textContent.includes('4/4'))n++;if(document.getElementById('matchFeedback').textContent.includes('8/8'))n++;if(document.getElementById('personalFeedback').textContent.includes('Great!'))n++;document.getElementById('bar').style.width=(n*25)+'%';document.getElementById('progressText').textContent=`${n} of 4 activities completed`;}
+setInterval(updateProgress,500);
+</script>
+</body></html>
